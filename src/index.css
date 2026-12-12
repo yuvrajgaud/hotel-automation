@@ -27,3 +27,111 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 @keyframes heroReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes foodFloat{0%,100%{transform:scale(1.12) translateY(0) rotate(-1deg)}50%{transform:scale(1.16) translateY(-9px) rotate(1deg)}}
 @media(max-width:760px){.editorial-hero{min-height:0}.editorial-nav{height:auto;min-height:68px;padding:14px 17px;flex-wrap:wrap}.editorial-brand{font-size:22px}.editorial-links{order:3;width:100%;overflow-x:auto;padding-bottom:3px}.editorial-links a{white-space:nowrap;padding:8px 13px}.hero-menu-badge{font-size:8px}.hero-stage{grid-template-columns:1fr;padding:28px 23px 10px;gap:0}.hero-copy{order:1}.hero-copy h1{font-size:clamp(58px,17vw,88px)}.hero-description{margin:14px 0 12px;font-size:13px}.hero-order{margin-top:14px}.hero-art-wrap{order:2;min-height:210px;margin-top:-2px}.hero-food{height:220px;width:100%;transform:scale(1.08)}.hero-controls{padding:0 23px 18px}.hero-food-fallback{width:190px;height:190px;font-size:105px}}
 @media(prefers-reduced-motion:reduce){.hero-stage,.hero-food{animation:none!important}}
+
+/* Responsive layout refinements: small phones, large phones, tablets, laptops and wide displays */
+html { scroll-behavior: smooth; }
+html, body, #root { width: 100%; min-height: 100%; }
+body { overflow-x: hidden; }
+img, svg { max-width: 100%; }
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+/* Prevent long labels and cards from forcing the page wider than the viewport. */
+.card, section, aside, header, footer { min-width: 0; }
+.card { overflow-wrap: anywhere; }
+
+@media (min-width: 1440px) {
+  .editorial-hero { max-width: 1440px; margin-left: auto; margin-right: auto; }
+}
+
+@media (max-width: 1024px) {
+  .editorial-hero { margin-bottom: 20px; }
+  .hero-stage { padding-left: 4%; padding-right: 4%; }
+  .hero-copy h1 { font-size: clamp(54px, 7.5vw, 84px); }
+  .hero-food { max-width: 100%; }
+}
+
+@media (max-width: 760px) {
+  header.sticky { position: relative; }
+  header > div { align-items: stretch; }
+  header > div > div:first-child { min-width: 0; }
+  header > div > div:first-child p:first-child { font-size: clamp(13px, 3.8vw, 16px); }
+  header > div > div:last-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  header > div > div:last-child button { justify-content: center; min-width: 0; padding: 9px 5px; }
+  .editorial-hero { border-radius: 18px; }
+  .editorial-nav { gap: 10px; }
+  .editorial-brand { font-size: clamp(19px, 5vw, 23px); }
+  .editorial-nav .hero-menu-badge { margin-left: auto; white-space: nowrap; }
+  .editorial-links { gap: 7px; scrollbar-width: none; }
+  .editorial-links::-webkit-scrollbar { display: none; }
+  .hero-stage { min-height: 0; }
+  .hero-art-wrap { min-width: 0; }
+  .hero-food { max-width: min(100%, 390px); object-fit: contain; }
+  .hero-watermark { right: 50%; transform: translateX(50%); white-space: nowrap; }
+  .hero-description { max-width: 100%; }
+  .menu-scroll { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .editorial-nav { padding: 13px 14px; }
+  .editorial-nav .hero-menu-badge { font-size: 7px; letter-spacing: .08em; }
+  .editorial-links a { padding: 8px 11px; font-size: 10px; }
+  .hero-stage { padding: 24px 17px 8px; }
+  .hero-copy h1 { font-size: clamp(52px, 17vw, 76px); }
+  .hero-kicker { font-size: 8px; letter-spacing: .13em; }
+  .hero-description { font-size: 12px; line-height: 1.65; }
+  .hero-art-wrap { min-height: 175px; }
+  .hero-food { height: 185px; }
+  .hero-controls { padding: 0 17px 16px; }
+  .hero-arrows button { width: 34px; height: 34px; }
+  .card { border-radius: 17px; }
+  .card.p-5 { padding: 14px; }
+  #menu { gap: 18px; }
+  #menu h2 { font-size: 21px; }
+  #menu .grid.sm\:grid-cols-2 > button { padding: 10px; gap: 10px; }
+  #menu .grid.sm\:grid-cols-2 > button > div:first-child { width: 70px; height: 70px; font-size: 30px; }
+  #menu .grid.sm\:grid-cols-2 > button h3 { font-size: 13px; line-height: 1.25; }
+  #menu .grid.sm\:grid-cols-2 > button p { font-size: 11px; line-height: 1.4; }
+  input[placeholder="Search dishes..."] { width: min(43vw, 180px); }
+  .btn-primary { padding: 12px 14px; font-size: 12px; }
+  .fixed.inset-0.z-50 > div { max-height: 92dvh; overflow-y: auto; padding: 19px; }
+  .fixed.bottom-5, .fixed.bottom-24 { width: calc(100% - 28px); max-width: 420px; text-align: center; white-space: normal; }
+  .owner-dashboard h1, h1 { overflow-wrap: anywhere; }
+  table { font-size: 12px; }
+}
+
+@media (max-width: 360px) {
+  header > div { padding-left: 10px; padding-right: 10px; }
+  header > div > div:first-child .h-10 { width: 34px; height: 34px; }
+  header > div > div:first-child p:first-child { font-size: 12px; }
+  header > div > div:first-child p:last-child { font-size: 8px; letter-spacing: .1em; }
+  header > div > div:last-child button { font-size: 10px; }
+  .editorial-brand { font-size: 18px; }
+  .editorial-nav .hero-menu-badge { font-size: 6px; }
+  .hero-copy h1 { font-size: 50px; }
+  #menu .grid.sm\:grid-cols-2 > button > div:first-child { width: 58px; height: 58px; font-size: 25px; }
+  #menu .grid.sm\:grid-cols-2 > button { gap: 8px; }
+}
+
+/* Tablet owner/KDS panels and narrow screens: keep controls reachable without clipping. */
+@media (max-width: 900px) {
+  .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+  .grid.xl\:grid-cols-\[1\.05fr_\.95fr\] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .max-w-7xl { max-width: 100%; }
+  .text-3xl { font-size: clamp(1.45rem, 6vw, 1.875rem); }
+  .owner-dashboard, .kds { min-width: 0; }
+  .grid.sm\:grid-cols-3 { grid-template-columns: minmax(0, 1fr); }
+  .grid.sm\:grid-cols-3 > * { min-width: 0; }
+  .grid.lg\:grid-cols-\[1fr_340px\] { grid-template-columns: minmax(0, 1fr); }
+  .grid.xl\:grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.sm\:grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+  .grid.grid-cols-3 { min-width: 0; }
+  .pill { white-space: nowrap; }
+  .fixed.inset-0 { overscroll-behavior: contain; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

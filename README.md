@@ -1,4 +1,4 @@
-# Hotel Automation
+# Sharma Sweets & Restaurant
 
 Responsive React + Vite frontend prototype for a QR-based restaurant ordering and management system.
 
